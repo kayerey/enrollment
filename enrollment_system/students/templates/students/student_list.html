@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Enrollment System</title>
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+<body>
+
+    <div class="topbar">
+        <div class="topbar-title">Online Enrollment System</div>
+        <div class="topbar-role">Student View</div>
+    </div>
+
+    <div class="layout">
+
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Students</h2>
+                <p>{{ students|length }} student{{ students|length|pluralize }}</p>
+            </div>
+            <a class="add-button" href="/admin/">+ Add Student</a>
+            {% for student in students %}
+            <a class="student-item {% if student.id == selected.id %}active{% endif %}" href="{% url 'student_detail' student.id %}">
+                <div class="initials">{{ student.first_name|slice:":1" }}{{ student.last_name|slice:":1" }}</div>
+                <div class="student-item-info">
+                    <div class="student-item-name">{{ student.first_name }} {{ student.last_name }}</div>
+                    <div class="student-item-id">{{ student.student_id }}</div>
+                </div>
+                <span class="badge status-{{ student.status|lower }}">{{ student.status }}</span>
+            </a>
+            {% empty %}
+                <p class="empty-list">No students yet.</p>
+            {% endfor %}
+        </div>
+
+        <div class="detail">
+
+            {% if selected %}
+
+            <div class="detail-header">
+                <div class="initials big">{{ selected.first_name|slice:":1" }}{{ selected.last_name|slice:":1" }}</div>
+                <div>
+                    <h1>{{ selected.first_name }} {{ selected.last_name }}</h1>
+                    <p>{{ selected.student_id }} &bull; {{ selected.course }}</p>
+                </div>
+                <span class="badge status-{{ selected.status|lower }}">{{ selected.status }}</span>
+            </div>
+
+            <div class="info-card">
+                <h3>Personal Information</h3>
+                <div class="info-grid">
+                    <div class="info-item"><span>First Name</span>{{ selected.first_name }}</div>
+                    <div class="info-item"><span>Last Name</span>{{ selected.last_name }}</div>
+                    <div class="info-item"><span>Birthdate</span>{{ selected.birthdate|date:"F j, Y" }}</div>
+                    <div class="info-item"><span>Gender</span>{{ selected.gender }}</div>
+                    <div class="info-item"><span>Civil Status</span>{{ selected.civil_status }}</div>
+                    <div class="info-item"><span>Nationality</span>{{ selected.nationality }}</div>
+                    <div class="info-item"><span>Religion</span>{{ selected.religion|default:"-" }}</div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Contact Information</h3>
+                <div class="info-grid">
+                    <div class="info-item"><span>Email</span>{{ selected.email }}</div>
+                    <div class="info-item"><span>Phone</span>{{ selected.phone }}</div>
+                    <div class="info-item wide"><span>Address</span>{{ selected.address }}</div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Background Information</h3>
+                <div class="info-grid">
+                    <div class="info-item"><span>Father's Name</span>{{ selected.father_name|default:"-" }}</div>
+                    <div class="info-item"><span>Father's Occupation</span>{{ selected.father_occupation|default:"-" }}</div>
+                    <div class="info-item"><span>Mother's Name</span>{{ selected.mother_name|default:"-" }}</div>
+                    <div class="info-item"><span>Mother's Occupation</span>{{ selected.mother_occupation|default:"-" }}</div>
+                    <div class="info-item"><span>Guardian Contact</span>{{ selected.guardian_contact|default:"-" }}</div>
+                    <div class="info-item"><span>Elementary</span>{{ selected.elementary|default:"-" }}</div>
+                    <div class="info-item"><span>High School</span>{{ selected.high_school|default:"-" }}</div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>Enrollment Information</h3>
+                <div class="info-grid">
+                    <div class="info-item"><span>Student ID</span>{{ selected.student_id }}</div>
+                    <div class="info-item"><span>Course</span>{{ selected.course }}</div>
+                    <div class="info-item"><span>Year Level</span>{{ selected.year_level }}</div>
+                    <div class="info-item"><span>Section</span>{{ selected.section }}</div>
+                    <div class="info-item"><span>Date Enrolled</span>{{ selected.date_enrolled|date:"F j, Y"|default:"Not yet enrolled" }}</div>
+                    <div class="info-item"><span>Status</span>{{ selected.status }}</div>
+                </div>
+            </div>
+
+            {% else %}
+                <div class="empty-state">
+                    <h2>No student selected</h2>
+                    <p>Student profiles will appear here once they have been added.</p>
+                </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
